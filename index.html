@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Treasure Hunt at Hogwarts</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="stage" aria-label="Treasure hunt game">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+        <div class="hud" aria-live="polite">
+          <div>
+            <span class="label">Level</span>
+            <strong id="levelText">1 / 5</strong>
+          </div>
+          <div>
+            <span class="label">Danger</span>
+            <strong id="dangerText">0%</strong>
+          </div>
+          <div>
+            <span class="label">Lives</span>
+            <strong id="livesText">3</strong>
+          </div>
+          <button id="soundToggle" class="icon-button" type="button" aria-label="Toggle sound" title="Toggle sound">
+            🔊
+          </button>
+        </div>
+
+        <div id="messagePanel" class="message-panel">
+          <p id="messageText">Find the hidden clue, solve the puzzle, and escape before danger reaches you.</p>
+        </div>
+
+        <form id="puzzleForm" class="puzzle-panel" autocomplete="off">
+          <label id="puzzleLabel" for="answerInput">Puzzle answer</label>
+          <div class="answer-row">
+            <input id="answerInput" name="answer" type="text" spellcheck="false" />
+            <button type="submit">Cast</button>
+          </div>
+          <p id="hintText"></p>
+        </form>
+
+        <div id="startOverlay" class="overlay">
+          <div class="overlay-content">
+            <h1>Treasure Hunt at Hogwarts</h1>
+            <p>
+              Explore the castle, find each glowing clue, and solve magical puzzles before the Dark Lord catches you.
+            </p>
+            <button id="startButton" type="button">Start Hunt</button>
+          </div>
+        </div>
+
+        <div id="endOverlay" class="overlay hidden">
+          <div class="overlay-content">
+            <h2 id="endTitle">You escaped!</h2>
+            <p id="endText">Harry swoops in on his broom and flies you safely over the castle towers.</p>
+            <button id="restartButton" type="button">Play Again</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="spellbook" aria-label="Game controls">
+        <h2>Spellbook</h2>
+        <dl>
+          <div>
+            <dt>Move</dt>
+            <dd>Arrow keys or WASD</dd>
+          </div>
+          <div>
+            <dt>Goal</dt>
+            <dd>Reach the glowing clue, answer the riddle, then enter the portal.</dd>
+          </div>
+          <div>
+            <dt>Beware</dt>
+            <dd>Avoid cursed objects. Wrong answers raise the danger.</dd>
+          </div>
+        </dl>
+      </aside>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
